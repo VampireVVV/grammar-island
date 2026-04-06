@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Grammar Island | Present Continuous vs Present Simple</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      background: linear-gradient(145deg, #b0e0ff 0%, #ffe0b5 100%);
+      font-family: 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI Emoji', cursive, sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+    .poster-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: #fffef7;
+      border-radius: 64px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+      overflow: hidden;
+      padding: 20px 25px 35px;
+      border: 5px solid #ffaa44;
+    }
+    .contest-header {
+      background: #ffd966;
+      padding: 12px 20px;
+      border-radius: 60px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: bold;
+      font-size: 1rem;
+      color: #2d2b1f;
+      box-shadow: inset 0 -2px 0 #b97f10, 0 6px 12px rgba(0,0,0,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    .header-link {
+      background: white;
+      padding: 6px 16px;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #2d2b1f;
+    }
+    .header-link:hover {
+      background: #ffe3a3;
+      transform: scale(1.02);
+    }
+    .tabs {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+      border-bottom: 4px solid #ffb882;
+      padding-bottom: 10px;
+      justify-content: center;
+    }
+    .tab-btn {
+      background: #ffe0b5;
+      border: none;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 10px 24px;
+      border-radius: 40px;
+      cursor: pointer;
+      font-family: inherit;
+      color: #5a3e1b;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: #ff914d;
+      color: white;
+      box-shadow: 0 0 0 3px #ffdd99;
+    }
+    .tab-content {
+      display: none;
+      animation: fade 0.3s ease;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    .three-zones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 30px 0;
+    }
+    .zone {
+      flex: 1;
+      min-width: 200px;
+      background: #fff6e8;
+      border-radius: 48px;
+      padding: 20px 15px;
+      box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+    .zone.green { background: #c8f0d1; border-left: 15px solid #2e7d32; }
+    .zone.yellow { background: #fff0b5; border-left: 15px solid #f9a825; }
+    .zone.blue { background: #b9e2fa; border-left: 15px solid #1976d2; }
+    .zone h3 { margin-top: 0; text-align: center; }
+    .example-sentence {
+      background: white;
+      border-radius: 28px;
+      padding: 8px 12px;
+      margin: 12px 0;
+      display: inline-block;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .signal-word {
+      display: inline-block;
+      background: #ffc107;
+      margin: 8px;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .game-card {
+      background: #fef3db;
+      border-radius: 48px;
+      padding: 20px;
+      margin-top: 30px;
+      box-shadow: 0 8px 0 #ccaa75;
+    }
+    .game-title {
+      font-size: 1.6rem;
+      background: #ffb347;
+      display: inline-block;
+      padding: 5px 20px;
+      border-radius: 40px;
+      color: white;
+      margin-bottom: 15px;
+    }
+    .btn {
+      background: #ffa559;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      margin: 5px;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: #3c9e3c;
+      color: white;
+      box-shadow: 0 3px 0 #1e5a1e;
+    }
+    .btn-restart {
+      background: #5c9ce0;
+      color: white;
+    }
+    .avatar {
+      background: #ffe2b5;
+      border-radius: 30px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .feedback {
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 28px;
+      background: #fff1bb;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+    .timer {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .two-col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin: 20px 0;
+    }
+    .col {
+      flex: 1;
+      background: #f2e5c2;
+      border-radius: 40px;
+      padding: 20px;
+    }
+    .parent-content {
+      background: #fef2df;
+      border-radius: 50px;
+      padding: 20px;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+    .rule-explanation {
+      background: #fff3cf;
+      padding: 15px;
+      border-radius: 40px;
+      margin: 20px 0;
+    }
+    @media (max-width: 800px) {
+      .three-zones, .two-col { flex-direction: column; }
+      .tab-btn { font-size: 1rem; padding: 8px 16px; }
+    }
+    .highlight {
+      background: #ffeb3b;
+      box-shadow: 0 0 0 3px #ff9800;
+      transition: 0.1s;
+    }
+    .correct-feedback {
+      background: #a5d6a5;
+      border-left: 10px solid #2e7d32;
+      animation: bounce 0.4s ease;
+    }
+    .wrong-feedback {
+      background: #ffccbc;
+      border-left: 10px solid #c62828;
+      animation: shake 0.3s ease;
+    }
+    @keyframes bounce {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); background: #81c784; }
+      100% { transform: scale(1); }
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+      100% { transform: translateX(0); }
+    }
+    .result-summary {
+      background: #e3f2fd;
+      border-radius: 30px;
+      padding: 15px;
+      margin-top: 15px;
+      max-height: 300px;
+      overflow-y: auto;
+      font-size: 0.9rem;
+    }
+    .result-summary ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .result-summary li {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="poster-container">
+  <div class="contest-header">
+    <a class="header-link" id="authorLink" target="_blank">🧸 Vadim Zheshko ✨ (Telegram)</a>
+    <a class="header-link" id="contestLink" target="_blank">🎮 «Компьютер. Образование. Интернет»</a>
+    <a class="header-link" id="schoolLink" target="_blank">🏫 School N4 named after P.I. Batov, Slonim</a>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab1">📘 Lesson: Present Continuous (NOW)</button>
+    <button class="tab-btn" data-tab="tab2">🍎 Homework: My Day & Food</button>
+    <button class="tab-btn" data-tab="tab3">👪 For Parents: How to help</button>
+  </div>
+
+  <!-- ================= TAB 1: LESSON ================= -->
+  <div id="tab1" class="tab-content active">
+    <div class="rule-explanation">
+      <strong>📖 FULL RULE: Present Continuous (am/is/are + verb-ing)</strong><br><br>
+      🟢 <strong>When do we use it?</strong> Actions happening RIGHT NOW, at this exact moment.<br>
+      🔵 <strong>Signal words:</strong> <em>now, at the moment, Look!, Listen!, today</em><br>
+      🟡 <strong>Formula:</strong> Subject + am/is/are + verb(-ing)<br><br>
+      <strong>Examples:</strong><br>
+      ✅ I <u>am reading</u> a book now.<br>
+      ✅ She <u>is writing</u> a letter at the moment.<br>
+      ✅ Look! The dog <u>is sleeping</u>.<br>
+      ❌ <strong>Common mistakes:</strong> "He running" → missing "is"; "I am eat" → missing "-ing".<br>
+      🧩 <strong>Spelling rules:</strong><br>
+      - Most verbs: add -ing (play → playing)<br>
+      - Verbs ending in -e: drop e, add -ing (write → writing)<br>
+      - Short verbs (CVC): double last letter (run → running, swim → swimming)<br>
+    </div>
+    <div class="three-zones">
+      <div class="zone green"><h3>⭐ am/is/are</h3><p>I am (I'm)<br>He/She/It is (He's)<br>You/We/They are (You're)</p><div class="example-sentence">I am playing now.</div><div class="example-sentence">She is running.</div></div>
+      <div class="zone yellow"><h3>⚡ Verb + ing</h3><p>play→playing<br>run→<strong>running</strong> (double)<br>write→writing (no e)</p><div class="example-sentence">🏃‍♂️ running</div><div class="example-sentence">✍️ writing</div></div>
+      <div class="zone blue"><h3>🔔 Signal words</h3><div class="signal-word">now</div><div class="signal-word">at the moment</div><div class="signal-word">Look!</div><div class="signal-word">Listen!</div></div>
+    </div>
+
+    <!-- GAME 1: Verb choice -->
+    <div class="game-card" id="verbGame">
+      <div class="game-title">🎯 Game 1: Choose the correct verb!</div>
+      <p>Read the sentence and click the correct form. Then click <strong>Next</strong>. At the end, see your results.</p>
+      <div id="verbSentence" style="font-size:1.6rem; margin:15px 0;"></div>
+      <div id="verbOptions" class="btn-group"></div>
+      <div>Score: <span id="verbScore">0</span> / <span id="verbTotal">24</span></div>
+      <button id="nextVerbBtn" class="btn" disabled>➡️ Next (answer first)</button>
+      <button id="restartVerbBtn" class="btn btn-restart">🔄 Play Again</button>
+      <div id="verbFeedback" class="feedback"></div>
+      <div id="verbSummary" class="result-summary" style="display:none;"></div>
+    </div>
+
+    <!-- GAME 2: Constructor Avatar -->
+    <div class="game-card">
+      <div class="game-title">🧸 Game 2: Constructor Avatar – Collect 4 items!</div>
+      <p>Type the full Present Continuous sentence. Each correct answer gives a clothing item.</p>
+      <div class="avatar"><div class="avatar-icon">🧑🎨</div><div>Items: <span id="avatarItems">😊 (0/4)</span></div></div>
+      <div id="avatarPrompt">🌟 Make sentence: <strong>Я (рисовать) сейчас.</strong></div>
+      <input type="text" id="avatarAnswer" placeholder="Type your sentence..." style="width:80%; padding:12px; border-radius:40px;">
+      <button id="checkAvatarBtn" class="btn btn-primary">✅ Check & get item!</button>
+      <button id="restartAvatarBtn" class="btn btn-restart">🔄 Restart</button>
+      <div id="avatarFeedback" class="feedback"></div>
+      <div>Progress: <span id="avatarProgress">0</span> / 16</div>
+      <div id="avatarSummary" class="result-summary" style="display:none;"></div>
+    </div>
+
+    <!-- GAME 3: Fix the mistake (NO EMOJIS on answer buttons) -->
+    <div class="game-card" id="fixGame">
+      <div class="game-title">⏱️ Game 3: Fix the mistake! (12 seconds each)</div>
+      <p>Click "Fix", then choose the correct version. After answering, click <strong>Next</strong>.</p>
+      <div id="errorSentence" style="font-size:1.4rem; background:#fff0cc; padding:12px; border-radius:30px;"></div>
+      <div class="timer">⏰ <span id="timerDisplay">12</span> sec</div>
+      <button id="fixBtn" class="btn">🔧 Fix</button>
+      <button id="nextFixBtn" class="btn" disabled>➡️ Next (answer first)</button>
+      <button id="restartFixBtn" class="btn btn-restart">🔄 Restart</button>
+      <div id="fixOptionsArea"></div>
+      <div id="fixFeedback" class="feedback"></div>
+      <div>Fixed correctly: <span id="fixCount">0</span> / 25</div>
+      <div id="fixSummary" class="result-summary" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 2: HOMEWORK (fully functional) ================= -->
+  <div id="tab2" class="tab-content">
+    <div class="rule-explanation">
+      <strong>📖 Compare: Habit (Simple) vs Now (Continuous)</strong><br>
+      Present Simple: usually, every day → I eat cereal every morning.<br>
+      Present Continuous: now, look! → I am eating cereal now.
+    </div>
+    <div class="two-col">
+      <div class="col"><h3>📅 Present Simple</h3><p>usually, every day, always<br>I/You/We/They + V, He/She/It + Vs<br>🍳 I eat porridge every day.</p></div>
+      <div class="col"><h3>📸 Present Continuous</h3><p>now, at the moment, Look!<br>am/is/are + V-ing<br>🍎 I am eating an apple now.</p></div>
+    </div>
+
+    <!-- Game 1: Sniper markers (30 sentences) -->
+    <div class="game-card" id="mixGame">
+      <div class="game-title">🎯 Task 1: Choose the correct time marker</div>
+      <p>Click the correct marker (usually, now, etc.). Then click Next.</p>
+      <div id="mixSentence" style="font-size:1.4rem;"></div>
+      <div id="mixMarkers" class="btn-group"></div>
+      <button id="nextMixBtn" class="btn" disabled>➡️ Next (answer first)</button>
+      <button id="restartMixBtn" class="btn btn-restart">🔄 Play Again</button>
+      <div id="mixFeedback"></div>
+      <div>Score: <span id="mixScore">0</span> / 30</div>
+      <div id="mixSummary" class="result-summary" style="display:none;"></div>
+    </div>
+
+    <!-- Game 2: Constructor Avatar My Day -->
+    <div class="game-card">
+      <div class="game-title">🍽️ Task 2: Constructor Avatar – My Day & Food</div>
+      <p>Type the full sentence (Simple or Continuous). Collect 6 items.</p>
+      <div class="avatar"><div class="avatar-icon">🧑🍳</div><div>Items: <span id="foodItems">🍽️ (0/6)</span></div></div>
+      <div id="foodPrompt">🌟 Every morning I (eat) porridge.</div>
+      <input type="text" id="foodAnswer" placeholder="Your sentence..." style="width:80%; padding:12px;">
+      <button id="checkFoodBtn" class="btn btn-primary">🍎 Collect item</button>
+      <button id="restartFoodBtn" class="btn btn-restart">🔄 Restart</button>
+      <div id="foodFeedback"></div>
+      <div>Progress: <span id="foodProgress">0</span> / 18</div>
+      <div id="foodSummary" class="result-summary" style="display:none;"></div>
+    </div>
+
+    <!-- Game 3: Fix the mistake habit vs now -->
+    <div class="game-card" id="mixErrorGame">
+      <div class="game-title">🍽️ Task 3: Fix the mistake – Habit or Now?</div>
+      <p>Decide: habit (Simple) or now (Continuous). Then click Next.</p>
+      <div id="mixErrorSentence"></div>
+      <button id="habitBtn" class="btn">🔄 It's a habit → Simple</button>
+      <button id="nowBtn" class="btn">📷 It's happening now → Continuous</button>
+      <button id="nextMixErrorBtn" class="btn" disabled>➡️ Next (answer first)</button>
+      <button id="restartMixErrorBtn" class="btn btn-restart">🔄 Restart</button>
+      <div id="mixErrorFeedback"></div>
+      <div>Correct fixes: <span id="mixErrorScore">0</span> / 30</div>
+      <div id="mixErrorSummary" class="result-summary" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 3: PARENTS ================= -->
+  <div id="tab3" class="tab-content">
+    <div style="text-align: right; margin-bottom:15px;"><button id="toggleLangBtn" class="btn">🇷🇺 RU / EN</button></div>
+    <div id="parentContent" class="parent-content"></div>
+  </div>
+</div>
+
+<script>
+  // ----------------------------- LINKS -----------------------------
+  document.getElementById('authorLink').onclick = () => window.open('https://t.me/lovelysunchild', '_blank');
+  document.getElementById('contestLink').onclick = () => window.open('http://uo.slonim.gov.by/ru/napravleniya/informatizaciya', '_blank');
+  document.getElementById('schoolLink').onclick = () => window.open('https://sch4.slonim-uo.by/', '_blank');
+
+  // ----------------------------- TAB SWITCHING -----------------------------
+  const tabs = document.querySelectorAll('.tab-btn');
+  const contents = document.querySelectorAll('.tab-content');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.dataset.tab;
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      contents.forEach(c => c.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+    });
+  });
+
+  // ======================= HELPER: Result Tracker =======================
+  function createResultTracker() {
+    let results = [];
+    return {
+      add: (question, userAnswer, correct, isCorrect) => results.push({ question, userAnswer, correct, isCorrect }),
+      get: () => results,
+      clear: () => results = [],
+      generateHTML: () => {
+        if (results.length === 0) return "<p>No results yet.</p>";
+        let html = "<h4>Your results:</h4><ul>";
+        results.forEach(r => {
+          html += `<li><strong>${r.question}</strong><br>Your answer: ${r.userAnswer} | Correct: ${r.correct} → ${r.isCorrect ? '✅' : '❌'}</li>`;
+        });
+        html += "</ul>";
+        return html;
+      }
+    };
+  }
+
+  // ======================= TAB 1 GAME 1: Verb Choice =======================
+  const verbData = [
+    { text: "I ___ (read) a book now.", correct: "am reading", options: ["am reading", "is reading", "are reading"] },
+    { text: "Look! The cat ___ (sleep).", correct: "is sleeping", options: ["is sleep", "is sleeping", "are sleeping"] },
+    { text: "We ___ (play) football at the moment.", correct: "are playing", options: ["am playing", "is playing", "are playing"] },
+    { text: "Listen! Mum ___ (sing).", correct: "is singing", options: ["is sing", "is singing", "are singing"] },
+    { text: "She ___ (draw) a picture now.", correct: "is drawing", options: ["is drawing", "am drawing", "are drawing"] },
+    { text: "The boys ___ (run) in the yard now.", correct: "are running", options: ["is running", "are running", "am running"] },
+    { text: "Look! It ___ (rain).", correct: "is raining", options: ["is raining", "are raining", "am raining"] },
+    { text: "I ___ (write) in my notebook now.", correct: "am writing", options: ["am write", "am writing", "is writing"] },
+    { text: "They ___ (eat) pizza at the moment.", correct: "are eating", options: ["is eating", "are eating", "am eating"] },
+    { text: "Listen! The bird ___ (sing).", correct: "is singing", options: ["is sing", "is singing", "are singing"] },
+    { text: "He ___ (ride) his bike now.", correct: "is riding", options: ["is ride", "is riding", "are riding"] },
+    { text: "My sister ___ (dance) right now.", correct: "is dancing", options: ["is dancing", "am dancing", "are dancing"] },
+    { text: "We ___ (watch) TV at the moment.", correct: "are watching", options: ["is watching", "are watching", "am watching"] },
+    { text: "The dog ___ (swim) in the river now.", correct: "is swimming", options: ["is swimming", "are swimming", "am swimming"] },
+    { text: "I ___ (do) my homework now.", correct: "am doing", options: ["am do", "am doing", "is doing"] },
+    { text: "They ___ (build) a sandcastle at the moment.", correct: "are building", options: ["is building", "are building", "am building"] },
+    { text: "Listen! The bell ___ (ring).", correct: "is ringing", options: ["is ring", "is ringing", "are ringing"] },
+    { text: "She ___ (wear) a red dress now.", correct: "is wearing", options: ["is wearing", "am wearing", "are wearing"] },
+    { text: "Look! The baby ___ (laugh).", correct: "is laughing", options: ["is laugh", "is laughing", "are laughing"] },
+    { text: "He ___ (drink) juice now.", correct: "is drinking", options: ["is drink", "is drinking", "are drinking"] },
+    { text: "The children ___ (jump) at the moment.", correct: "are jumping", options: ["is jumping", "are jumping", "am jumping"] },
+    { text: "I ___ (help) my mum now.", correct: "am helping", options: ["am help", "am helping", "is helping"] },
+    { text: "Look! The butterfly ___ (fly).", correct: "is flying", options: ["is fly", "is flying", "are flying"] },
+    { text: "We ___ (learn) English now.", correct: "are learning", options: ["is learning", "are learning", "am learning"] }
+  ];
+  let verbIdx = 0, verbScore = 0, verbAnswered = false, verbResults = createResultTracker();
+  function loadVerbGame() {
+    if (verbIdx >= verbData.length) { showVerbSummary(); return; }
+    const item = verbData[verbIdx];
+    document.getElementById("verbSentence").innerHTML = item.text;
+    let opts = [...item.options];
+    for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]]; }
+    document.getElementById("verbOptions").innerHTML = opts.map(opt => `<button class="btn verb-opt" data-val="${opt}">${opt}</button>`).join('');
+    document.querySelectorAll(".verb-opt").forEach(btn => {
+      btn.onclick = () => {
+        if (verbAnswered) { document.getElementById("verbFeedback").innerHTML = "You already answered! Click Next."; return; }
+        const isCorrect = btn.dataset.val === item.correct;
+        verbResults.add(item.text, btn.dataset.val, item.correct, isCorrect);
+        if (isCorrect) { verbScore++; document.getElementById("verbScore").innerText = verbScore; document.getElementById("verbFeedback").innerHTML = "Correct! Well done!"; document.getElementById("verbFeedback").className = "feedback correct-feedback"; }
+        else { document.getElementById("verbFeedback").innerHTML = `Wrong! Correct answer: ${item.correct}.`; document.getElementById("verbFeedback").className = "feedback wrong-feedback"; }
+        verbAnswered = true;
+        document.getElementById("nextVerbBtn").disabled = false;
+        document.querySelectorAll(".verb-opt").forEach(b => b.disabled = true);
+      };
+    });
+  }
+  function showVerbSummary() { document.getElementById("verbSummary").style.display = "block"; document.getElementById("verbSummary").innerHTML = verbResults.generateHTML(); document.getElementById("verbOptions").innerHTML = ""; document.getElementById("nextVerbBtn").disabled = true; }
+  document.getElementById("nextVerbBtn").onclick = () => { if (verbAnswered && verbIdx < verbData.length) { verbIdx++; verbAnswered = false; document.getElementById("nextVerbBtn").disabled = true; document.getElementById("verbFeedback").className = "feedback"; document.getElementById("verbFeedback").innerHTML = ""; loadVerbGame(); } else if (verbIdx >= verbData.length) { showVerbSummary(); } };
+  document.getElementById("restartVerbBtn").onclick = () => { verbIdx = 0; verbScore = 0; verbAnswered = false; verbResults.clear(); document.getElementById("verbScore").innerText = 0; document.getElementById("verbSummary").style.display = "none"; loadVerbGame(); };
+  document.getElementById("verbTotal").innerText = verbData.length;
+  loadVerbGame();
+
+  // ======================= TAB 1 GAME 2: Avatar Constructor =======================
+  const avatarTasks = [
+    { prompt: "Я (рисовать) сейчас.", answer: "I am drawing now" }, { prompt: "Он (играть) в футбол.", answer: "He is playing football" }, { prompt: "Она (читать) книгу.", answer: "She is reading a book" }, { prompt: "Мы (петь) песню.", answer: "We are singing a song" }, { prompt: "(Картинка: девочка прыгает)", answer: "She is jumping" }, { prompt: "(Картинка: два мальчика смеются)", answer: "They are laughing" }, { prompt: "(Картинка: кот спит)", answer: "The cat is sleeping" }, { prompt: "(Картинка: учитель пишет)", answer: "The teacher is writing" }, { prompt: "Он (не спать) сейчас.", answer: "He isn't sleeping now" }, { prompt: "Они (не есть) обед.", answer: "They aren't eating their lunch" }, { prompt: "Я (не смотреть) телевизор.", answer: "I'm not watching TV" }, { prompt: "Моя сестра (не бегать).", answer: "My sister isn't running" }, { prompt: "What are you doing? I ___ (clean) my room.", answer: "am cleaning" }, { prompt: "No, he ___ (work) on the computer.", answer: "is working" }, { prompt: "Look at the sky! It ___ (snow).", answer: "is snowing" }, { prompt: "Who ___ (call)?", answer: "is calling" }
+  ];
+  let avatarIdx = 0, avatarCollected = [], avatarResults = createResultTracker();
+  function updateAvatarUI() { document.getElementById("avatarItems").innerHTML = avatarCollected.length ? avatarCollected.join(", ") : "😊 (0/4)"; document.getElementById("avatarProgress").innerText = avatarIdx; if (avatarCollected.length >= 4) document.getElementById("avatarFeedback").innerHTML += " 🎉 You won! Avatar complete!"; }
+  document.getElementById("checkAvatarBtn").onclick = () => {
+    if (avatarIdx >= avatarTasks.length) { document.getElementById("avatarFeedback").innerHTML = "All tasks done! Restart to play again."; return; }
+    let user = document.getElementById("avatarAnswer").value.trim().toLowerCase().replace(/[^\w\s']/g, '');
+    let correct = avatarTasks[avatarIdx].answer.toLowerCase();
+    const isCorrect = (user === correct || user === correct.replace(/^i'm/i, "i am") || user === correct.replace(/^he's/i, "he is") || user === correct.replace(/^she's/i, "she is"));
+    avatarResults.add(avatarTasks[avatarIdx].prompt, user, correct, isCorrect);
+    if (isCorrect) {
+      let items = ["🧥 jacket", "🧸 teddy", "⚽ football", "🧢 cap"];
+      let newItem = items[avatarCollected.length % 4];
+      avatarCollected.push(newItem);
+      updateAvatarUI();
+      document.getElementById("avatarFeedback").innerHTML = "Correct! You got " + newItem;
+      document.getElementById("avatarFeedback").className = "feedback correct-feedback";
+      avatarIdx++;
+      if (avatarIdx < avatarTasks.length) document.getElementById("avatarPrompt").innerHTML = "🌟 " + avatarTasks[avatarIdx].prompt;
+      else { document.getElementById("avatarPrompt").innerHTML = "🏆 Complete! You're a Grammar Hero!"; document.getElementById("avatarFeedback").innerHTML = "🎉 You finished all 16 tasks! See summary below."; }
+      document.getElementById("avatarAnswer").value = "";
+    } else {
+      document.getElementById("avatarFeedback").innerHTML = `Wrong! Hint: ${avatarTasks[avatarIdx].answer}`;
+      document.getElementById("avatarFeedback").className = "feedback wrong-feedback";
+    }
+    if (avatarIdx >= avatarTasks.length) { document.getElementById("avatarSummary").style.display = "block"; document.getElementById("avatarSummary").innerHTML = avatarResults.generateHTML(); }
+  };
+  document.getElementById("restartAvatarBtn").onclick = () => { avatarIdx = 0; avatarCollected = []; avatarResults.clear(); updateAvatarUI(); document.getElementById("avatarPrompt").innerHTML = "🌟 " + avatarTasks[0].prompt; document.getElementById("avatarFeedback").innerHTML = ""; document.getElementById("avatarAnswer").value = ""; document.getElementById("avatarSummary").style.display = "none"; };
+
+  // ======================= TAB 1 GAME 3: Fix Mistake (NO EMOJIS on answer buttons) =======================
+  const fixErrors = [
+    { wrong: "She read a book now.", correct: "She is reading a book now.", wrongAlt: "She reads a book now." },
+    { wrong: "They is playing.", correct: "They are playing.", wrongAlt: "They play." },
+    { wrong: "I are sleeping.", correct: "I am sleeping.", wrongAlt: "I sleep." },
+    { wrong: "He running now.", correct: "He is running now.", wrongAlt: "He runs now." },
+    { wrong: "We am eating.", correct: "We are eating.", wrongAlt: "We eat." },
+    { wrong: "Look! The dog sleep.", correct: "Look! The dog is sleeping.", wrongAlt: "Look! The dog sleeps." },
+    { wrong: "She are dancing.", correct: "She is dancing.", wrongAlt: "She dances." },
+    { wrong: "My brother is play.", correct: "My brother is playing.", wrongAlt: "My brother plays." },
+    { wrong: "The children is laughing.", correct: "The children are laughing.", wrongAlt: "The children laugh." },
+    { wrong: "I am write.", correct: "I am writing.", wrongAlt: "I write." },
+    { wrong: "He are swiming.", correct: "He is swimming.", wrongAlt: "He swims." },
+    { wrong: "They is running.", correct: "They are running.", wrongAlt: "They run." },
+    { wrong: "She am cooking.", correct: "She is cooking.", wrongAlt: "She cooks." },
+    { wrong: "Listen! Mum sing.", correct: "Listen! Mum is singing.", wrongAlt: "Listen! Mum sings." },
+    { wrong: "We is watching TV.", correct: "We are watching TV.", wrongAlt: "We watch TV." },
+    { wrong: "The cat are sleeping.", correct: "The cat is sleeping.", wrongAlt: "The cat sleeps." },
+    { wrong: "You am jumping.", correct: "You are jumping.", wrongAlt: "You jump." },
+    { wrong: "He are rideing a bike.", correct: "He is riding a bike.", wrongAlt: "He rides a bike." },
+    { wrong: "I is drawing.", correct: "I am drawing.", wrongAlt: "I draw." },
+    { wrong: "They am playing.", correct: "They are playing.", wrongAlt: "They play." },
+    { wrong: "She are eatting.", correct: "She is eating.", wrongAlt: "She eats." },
+    { wrong: "Look! It snow.", correct: "Look! It is snowing.", wrongAlt: "Look! It snows." },
+    { wrong: "The boy are run.", correct: "The boy is running.", wrongAlt: "The boy runs." },
+    { wrong: "We is swim.", correct: "We are swimming.", wrongAlt: "We swim." },
+    { wrong: "I are writeing.", correct: "I am writing.", wrongAlt: "I write." }
+  ];
+  let fixIndex = 0, fixCorrect = 0, fixAnswered = false, fixTimer, fixResults = createResultTracker();
+  function loadFixGame() {
+    if (fixIndex >= fixErrors.length) { showFixSummary(); return; }
+    document.getElementById("errorSentence").innerHTML = fixErrors[fixIndex].wrong;
+    document.getElementById("fixOptionsArea").innerHTML = "";
+    document.getElementById("fixFeedback").innerHTML = "";
+    document.getElementById("fixBtn").disabled = false;
+    document.getElementById("nextFixBtn").disabled = true;
+    fixAnswered = false;
+    startFixTimer();
+  }
+  function startFixTimer() { if (fixTimer) clearInterval(fixTimer); let t = 12; document.getElementById("timerDisplay").innerText = t; fixTimer = setInterval(() => { t--; document.getElementById("timerDisplay").innerText = t; if (t <= 0) { clearInterval(fixTimer); document.getElementById("fixFeedback").innerHTML = "Time out! Click Next."; fixAnswered = true; document.getElementById("nextFixBtn").disabled = false; document.getElementById("fixBtn").disabled = true; } }, 1000); }
+  function showFixSummary() { document.getElementById("fixSummary").style.display = "block"; document.getElementById("fixSummary").innerHTML = fixResults.generateHTML(); document.getElementById("fixOptionsArea").innerHTML = ""; document.getElementById("nextFixBtn").disabled = true; }
+  document.getElementById("fixBtn").onclick = () => {
+    if (fixAnswered) return;
+    clearInterval(fixTimer);
+    let opt1 = fixErrors[fixIndex].correct;
+    let opt2 = fixErrors[fixIndex].wrongAlt;
+    // Create buttons WITHOUT emojis
+    document.getElementById("fixOptionsArea").innerHTML = `<button class="btn" id="optCorrect">${opt1}</button> <button class="btn" id="optWrong">${opt2}</button>`;
+    document.getElementById("optCorrect").onclick = () => { if (!fixAnswered) { const isCorrect = true; fixResults.add(fixErrors[fixIndex].wrong, opt1, fixErrors[fixIndex].correct, isCorrect); fixCorrect++; document.getElementById("fixCount").innerText = fixCorrect; document.getElementById("fixFeedback").innerHTML = "Correct!"; document.getElementById("fixFeedback").className = "feedback correct-feedback"; fixAnswered = true; document.getElementById("nextFixBtn").disabled = false; document.getElementById("fixBtn").disabled = true; } };
+    document.getElementById("optWrong").onclick = () => { if (!fixAnswered) { const isCorrect = false; fixResults.add(fixErrors[fixIndex].wrong, opt2, fixErrors[fixIndex].correct, isCorrect); document.getElementById("fixFeedback").innerHTML = `Wrong! Correct: ${fixErrors[fixIndex].correct}`; document.getElementById("fixFeedback").className = "feedback wrong-feedback"; fixAnswered = true; document.getElementById("nextFixBtn").disabled = false; document.getElementById("fixBtn").disabled = true; } };
+  };
+  document.getElementById("nextFixBtn").onclick = () => { if (fixAnswered && fixIndex < fixErrors.length) { fixIndex++; loadFixGame(); } else if (fixIndex >= fixErrors.length) { showFixSummary(); } };
+  document.getElementById("restartFixBtn").onclick = () => { fixIndex = 0; fixCorrect = 0; fixResults.clear(); document.getElementById("fixCount").innerText = 0; document.getElementById("fixSummary").style.display = "none"; loadFixGame(); };
+  loadFixGame();
+
+  // ======================= TAB 2 GAME 1: Sniper markers (30 sentences) =======================
+  const mixData = [
+    { text: "I ___ (eat) porridge.", correctMarker: "usually" }, { text: "She ___ (drink) milk.", correctMarker: "every day" }, { text: "They ___ (have) lunch.", correctMarker: "at the moment" }, { text: "He ___ (brush) his teeth.", correctMarker: "now" }, { text: "We ___ (go) to the canteen.", correctMarker: "every day" }, { text: "My mum ___ (cook) soup.", correctMarker: "now" }, { text: "I ___ (get up) at 7 am.", correctMarker: "usually" }, { text: "Look! The cat ___ (drink) milk.", correctMarker: "look!" }, { text: "He ___ (wash) his hands.", correctMarker: "now" }, { text: "We ___ (have) breakfast at 8.", correctMarker: "every day" }, { text: "She ___ (make) a sandwich.", correctMarker: "now" }, { text: "They ___ (play) after lunch.", correctMarker: "usually" }, { text: "I ___ (do) my homework.", correctMarker: "every evening" }, { text: "Listen! Someone ___ (eat) crisps.", correctMarker: "listen!" }, { text: "He ___ (take) a shower.", correctMarker: "every morning" }, { text: "We ___ (watch) TV.", correctMarker: "at the moment" }, { text: "She ___ (pack) her lunchbox.", correctMarker: "now" }, { text: "I ___ (like) pizza.", correctMarker: "always" }, { text: "They ___ (sit) at the table.", correctMarker: "now" }, { text: "He ___ (come) home at 2 pm.", correctMarker: "every day" }, { text: "We ___ (eat) dinner.", correctMarker: "at the moment" }, { text: "My dad ___ (make) tea.", correctMarker: "now" }, { text: "She ___ (help) her mum.", correctMarker: "often" }, { text: "I ___ (finish) school at 1 pm.", correctMarker: "every day" }, { text: "The sun ___ (shine) now.", correctMarker: "now" }, { text: "She always ___ (walk) to school.", correctMarker: "always" }, { text: "At the moment they ___ (play) chess.", correctMarker: "at the moment" }, { text: "He ___ (eat) dinner every evening.", correctMarker: "every evening" }, { text: "Look! The kids ___ (dance).", correctMarker: "look!" }, { text: "We ___ (have) English on Mondays.", correctMarker: "on Mondays" }
+  ];
+  let mixIdx = 0, mixScore = 0, mixAnswered = false, mixResults = createResultTracker();
+  function loadMixGame() {
+    if (mixIdx >= mixData.length) { showMixSummary(); return; }
+    const item = mixData[mixIdx];
+    document.getElementById("mixSentence").innerHTML = item.text;
+    let opts = [item.correctMarker];
+    let extras = ["usually","every day","now","at the moment","look!","listen!","always","often","on Mondays","every evening"];
+    while (opts.length < 3) { let r = extras[Math.floor(Math.random() * extras.length)]; if (!opts.includes(r)) opts.push(r); }
+    opts.sort(() => Math.random() - 0.5);
+    document.getElementById("mixMarkers").innerHTML = opts.map(m => `<button class="btn mix-opt" data-marker="${m}">${m}</button>`).join('');
+    document.querySelectorAll(".mix-opt").forEach(btn => {
+      btn.onclick = () => {
+        if (mixAnswered) { document.getElementById("mixFeedback").innerHTML = "You already answered! Click Next."; return; }
+        const isCorrect = btn.dataset.marker === item.correctMarker;
+        mixResults.add(item.text, btn.dataset.marker, item.correctMarker, isCorrect);
+        if (isCorrect) { mixScore++; document.getElementById("mixScore").innerText = mixScore; document.getElementById("mixFeedback").innerHTML = "Correct! Well done!"; document.getElementById("mixFeedback").className = "feedback correct-feedback"; }
+        else { document.getElementById("mixFeedback").innerHTML = `Wrong! Correct marker: ${item.correctMarker}.`; document.getElementById("mixFeedback").className = "feedback wrong-feedback"; }
+        mixAnswered = true;
+        document.getElementById("nextMixBtn").disabled = false;
+        document.querySelectorAll(".mix-opt").forEach(b => b.disabled = true);
+      };
+    });
+  }
+  function showMixSummary() { document.getElementById("mixSummary").style.display = "block"; document.getElementById("mixSummary").innerHTML = mixResults.generateHTML(); document.getElementById("mixMarkers").innerHTML = ""; document.getElementById("nextMixBtn").disabled = true; }
+  document.getElementById("nextMixBtn").onclick = () => { if (mixAnswered && mixIdx < mixData.length) { mixIdx++; mixAnswered = false; document.getElementById("nextMixBtn").disabled = true; document.getElementById("mixFeedback").className = "feedback"; document.getElementById("mixFeedback").innerHTML = ""; loadMixGame(); } else if (mixIdx >= mixData.length) { showMixSummary(); } };
+  document.getElementById("restartMixBtn").onclick = () => { mixIdx = 0; mixScore = 0; mixAnswered = false; mixResults.clear(); document.getElementById("mixScore").innerText = 0; document.getElementById("mixSummary").style.display = "none"; loadMixGame(); };
+  loadMixGame();
+
+  // ======================= TAB 2 GAME 2: Food Avatar =======================
+  const foodTasks = [
+    { prompt: "Every morning I (eat) porridge.", ans: "I eat porridge every morning" }, { prompt: "Look! I (eat) toast now.", ans: "I am eating toast now" }, { prompt: "My mum (cook) on Sundays.", ans: "My mum cooks on Sundays" }, { prompt: "We (go) to canteen at 12 every day.", ans: "We go to the canteen at 12 every day" }, { prompt: "At the moment they (have) lunch.", ans: "At the moment they are having lunch" }, { prompt: "She always (take) a sandwich.", ans: "She always takes a sandwich" }, { prompt: "I usually (do) homework.", ans: "I usually do my homework" }, { prompt: "Now my brother (eat) biscuits.", ans: "Now my brother is eating biscuits" }, { prompt: "We never (eat) crisps.", ans: "We never eat crisps" }, { prompt: "At 7 pm the family (have) dinner.", ans: "At 7 pm the family has dinner" }, { prompt: "Listen! Dad (talk).", ans: "Listen! Dad is talking" }, { prompt: "I always (brush) teeth.", ans: "I always brush my teeth" }, { prompt: "She (love) pizza but now she (eat) soup.", ans: "She loves pizza but now she is eating soup" }, { prompt: "We usually (drink) juice, today we (drink) tea.", ans: "We usually drink juice but today we are drinking tea" }, { prompt: "Look! He (read) newspaper.", ans: "Look! He is reading a newspaper" }, { prompt: "On Saturdays I (sleep) long.", ans: "On Saturdays I sleep long" }, { prompt: "Now we (sit) in kitchen.", ans: "Now we are sitting in the kitchen" }, { prompt: "Dad always (add) honey.", ans: "Dad always adds honey" }
+  ];
+  let foodIdx = 0, foodCollected = [], foodResults = createResultTracker();
+  function updateFoodUI() { document.getElementById("foodItems").innerHTML = foodCollected.length ? foodCollected.join(", ") : "🍽️ (0/6)"; document.getElementById("foodProgress").innerText = foodIdx; if (foodCollected.length >= 6) document.getElementById("foodFeedback").innerHTML += " 🎉 Yummy! My day is great!"; }
+  document.getElementById("checkFoodBtn").onclick = () => {
+    if (foodIdx >= foodTasks.length) { document.getElementById("foodFeedback").innerHTML = "All tasks done! Restart to play again."; return; }
+    let user = document.getElementById("foodAnswer").value.trim().toLowerCase();
+    let correct = foodTasks[foodIdx].ans.toLowerCase();
+    const isCorrect = (user === correct);
+    foodResults.add(foodTasks[foodIdx].prompt, user, correct, isCorrect);
+    if (isCorrect) {
+      let items = ["🍎 apple", "🥪 sandwich", "🥛 milk", "🍪 cookie", "🧸 bear", "⭐ star"];
+      let newItem = items[foodCollected.length % 6];
+      foodCollected.push(newItem);
+      updateFoodUI();
+      document.getElementById("foodFeedback").innerHTML = "Correct! You got " + newItem;
+      document.getElementById("foodFeedback").className = "feedback correct-feedback";
+      foodIdx++;
+      if (foodIdx < foodTasks.length) document.getElementById("foodPrompt").innerHTML = "🌟 " + foodTasks[foodIdx].prompt;
+      else { document.getElementById("foodPrompt").innerHTML = "🏆 Master Chef! You finished all tasks!"; document.getElementById("foodFeedback").innerHTML = "🎉 Great job! See summary below."; }
+      document.getElementById("foodAnswer").value = "";
+    } else {
+      document.getElementById("foodFeedback").innerHTML = `Wrong! Hint: ${foodTasks[foodIdx].ans}`;
+      document.getElementById("foodFeedback").className = "feedback wrong-feedback";
+    }
+    if (foodIdx >= foodTasks.length) { document.getElementById("foodSummary").style.display = "block"; document.getElementById("foodSummary").innerHTML = foodResults.generateHTML(); }
+  };
+  document.getElementById("restartFoodBtn").onclick = () => { foodIdx = 0; foodCollected = []; foodResults.clear(); updateFoodUI(); document.getElementById("foodPrompt").innerHTML = "🌟 " + foodTasks[0].prompt; document.getElementById("foodFeedback").innerHTML = ""; document.getElementById("foodAnswer").value = ""; document.getElementById("foodSummary").style.display = "none"; };
+
+  // ======================= TAB 2 GAME 3: Habit vs Now =======================
+  const mixErrorsArr = [
+    { sentence: "I am eating cereal every morning.", correctIsSimple: true }, { sentence: "She drinks milk now.", correctIsSimple: false }, { sentence: "They are having lunch on Sundays.", correctIsSimple: true }, { sentence: "He is brushing his teeth every day.", correctIsSimple: true }, { sentence: "We go to the canteen at the moment.", correctIsSimple: false }, { sentence: "My mum cooks soup. Look!", correctIsSimple: false }, { sentence: "I am getting up at 7 am usually.", correctIsSimple: true }, { sentence: "The cat drinks milk now.", correctIsSimple: false }, { sentence: "He washes his hands at the moment.", correctIsSimple: false }, { sentence: "We are having breakfast every day.", correctIsSimple: true }, { sentence: "She makes a sandwich now.", correctIsSimple: false }, { sentence: "They are playing after lunch usually.", correctIsSimple: true }, { sentence: "I do my homework at the moment.", correctIsSimple: false }, { sentence: "Listen! Someone eats crisps.", correctIsSimple: false }, { sentence: "He takes a shower now.", correctIsSimple: false }, { sentence: "We watch TV every evening.", correctIsSimple: true }, { sentence: "She packs her lunchbox now.", correctIsSimple: false }, { sentence: "I like pizza at the moment.", correctIsSimple: true }, { sentence: "They sit at the table now.", correctIsSimple: false }, { sentence: "He comes home at 2 pm at the moment.", correctIsSimple: false }, { sentence: "We eat dinner usually.", correctIsSimple: true }, { sentence: "My dad makes tea now.", correctIsSimple: false }, { sentence: "She often helps her mum at the moment.", correctIsSimple: true }, { sentence: "I finish school at 1 pm now.", correctIsSimple: true }, { sentence: "Look! He sleeps.", correctIsSimple: false }, { sentence: "She is eating soup on Mondays.", correctIsSimple: true }, { sentence: "They are running to school every morning.", correctIsSimple: true }, { sentence: "I am doing my homework usually.", correctIsSimple: true }, { sentence: "He is drinking tea at 8 am every day.", correctIsSimple: true }, { sentence: "We are having fish for dinner on Fridays.", correctIsSimple: true }
+  ];
+  let meIdx = 0, meScore = 0, meAnswered = false, meResults = createResultTracker();
+  function loadMixErrorGame() {
+    if (meIdx >= mixErrorsArr.length) { showMixErrorSummary(); return; }
+    document.getElementById("mixErrorSentence").innerHTML = mixErrorsArr[meIdx].sentence;
+    document.getElementById("nextMixErrorBtn").disabled = true;
+    meAnswered = false;
+    document.getElementById("mixErrorFeedback").innerHTML = "";
+    document.getElementById("habitBtn").disabled = false;
+    document.getElementById("nowBtn").disabled = false;
+  }
+  function showMixErrorSummary() { document.getElementById("mixErrorSummary").style.display = "block"; document.getElementById("mixErrorSummary").innerHTML = meResults.generateHTML(); document.getElementById("nextMixErrorBtn").disabled = true; }
+  document.getElementById("habitBtn").onclick = () => {
+    if (meAnswered) return;
+    const isCorrect = mixErrorsArr[meIdx].correctIsSimple;
+    meResults.add(mixErrorsArr[meIdx].sentence, "Simple (habit)", isCorrect ? "Simple" : "Continuous", isCorrect);
+    if (isCorrect) { meScore++; document.getElementById("mixErrorScore").innerText = meScore; document.getElementById("mixErrorFeedback").innerHTML = "Correct! That's a habit."; document.getElementById("mixErrorFeedback").className = "feedback correct-feedback"; }
+    else { document.getElementById("mixErrorFeedback").innerHTML = "Wrong! That's happening now (Continuous)."; document.getElementById("mixErrorFeedback").className = "feedback wrong-feedback"; }
+    meAnswered = true;
+    document.getElementById("nextMixErrorBtn").disabled = false;
+    document.getElementById("habitBtn").disabled = true;
+    document.getElementById("nowBtn").disabled = true;
+  };
+  document.getElementById("nowBtn").onclick = () => {
+    if (meAnswered) return;
+    const isCorrect = !mixErrorsArr[meIdx].correctIsSimple;
+    meResults.add(mixErrorsArr[meIdx].sentence, "Continuous (now)", isCorrect ? "Continuous" : "Simple", isCorrect);
+    if (isCorrect) { meScore++; document.getElementById("mixErrorScore").innerText = meScore; document.getElementById("mixErrorFeedback").innerHTML = "Correct! That's happening now."; document.getElementById("mixErrorFeedback").className = "feedback correct-feedback"; }
+    else { document.getElementById("mixErrorFeedback").innerHTML = "Wrong! That's a habit (Simple)."; document.getElementById("mixErrorFeedback").className = "feedback wrong-feedback"; }
+    meAnswered = true;
+    document.getElementById("nextMixErrorBtn").disabled = false;
+    document.getElementById("habitBtn").disabled = true;
+    document.getElementById("nowBtn").disabled = true;
+  };
+  document.getElementById("nextMixErrorBtn").onclick = () => { if (meAnswered && meIdx < mixErrorsArr.length) { meIdx++; loadMixErrorGame(); } else if (meIdx >= mixErrorsArr.length) { showMixErrorSummary(); } };
+  document.getElementById("restartMixErrorBtn").onclick = () => { meIdx = 0; meScore = 0; meResults.clear(); document.getElementById("mixErrorScore").innerText = 0; document.getElementById("mixErrorSummary").style.display = "none"; loadMixErrorGame(); };
+  loadMixErrorGame();
+
+  // ======================= PARENT TAB =======================
+  function renderParent(lang) {
+    const container = document.getElementById("parentContent");
+    if (lang === 'ru') {
+      container.innerHTML = `
+        <h2>👪 Как помочь ребёнку выполнить домашнее задание?</h2>
+        <p><strong>Что нужно знать:</strong> Ребёнок учится различать Present Simple (привычка, расписание) и Present Continuous (действие прямо сейчас).</p>
+        <h3>📌 Маркеры-помощники:</h3>
+        <ul><li><strong>Simple:</strong> usually, every day, always, on Mondays</li><li><strong>Continuous:</strong> now, at the moment, Look!, Listen!</li></ul>
+        <h3>🧠 Игры для дома:</h3>
+        <ul><li><strong>Снайпер:</strong> Вы говорите предложение, ребёнок хлопает, если слышит маркер.</li><li><strong>Исправь ошибку:</strong> «I am eating breakfast every morning» → «I eat breakfast every morning».</li><li><strong>Аватар:</strong> За каждое правильное предложение рисуйте деталь.</li></ul>
+        <h3>📝 Ответы ко всем заданиям (ключи)</h3>
+        <p><strong>Game 1 (Present Continuous):</strong> am reading, is sleeping, are playing, is singing, is drawing, are running, is raining, am writing, are eating, is singing, is riding, is dancing, are watching, is swimming, am doing, are building, is ringing, is wearing, is laughing, is drinking, are jumping, am helping, is flying, are learning.</p>
+        <p><strong>Game 3 (Fix mistake):</strong> Исправленные предложения: She is reading a book now. They are playing. I am sleeping. He is running now. We are eating. Look! The dog is sleeping. She is dancing. My brother is playing. The children are laughing. I am writing. He is swimming. They are running. She is cooking. Listen! Mum is singing. We are watching TV. The cat is sleeping. You are jumping. He is riding a bike. I am drawing. They are playing. She is eating. Look! It is snowing. The boy is running. We are swimming. I am writing.</p>
+        <p><strong>Homework tasks:</strong> Все ответы можно найти в интерактивных играх. Поощряйте ребёнка пробовать снова!</p>
+        <h3>✅ Чек-лист:</h3>
+        <ul><li>✔ Знает 5 маркеров Simple и 5 Continuous</li><li>✔ Использует am/is/are + ing</li><li>✔ Не забывает окончание -ing</li><li>✔ Различает привычку и действие сейчас</li></ul>
+      `;
+    } else {
+      container.innerHTML = `
+        <h2>👪 How to help your child with homework?</h2>
+        <p><strong>What they learn:</strong> Distinguish Present Simple (habits/routines) from Present Continuous (actions happening now).</p>
+        <h3>📌 Signal words:</h3>
+        <ul><li><strong>Simple:</strong> usually, every day, always, on Mondays</li><li><strong>Continuous:</strong> now, at the moment, Look!, Listen!</li></ul>
+        <h3>🧠 Home games:</h3>
+        <ul><li><strong>Sniper:</strong> Say a sentence, child claps when they hear a marker.</li><li><strong>Fix the mistake:</strong> "I am eating breakfast every morning" → "I eat breakfast every morning".</li><li><strong>Avatar:</strong> Draw a part for each correct sentence.</li></ul>
+        <h3>📝 Answer keys for all tasks</h3>
+        <p><strong>Game 1 (Present Continuous):</strong> am reading, is sleeping, are playing, is singing, is drawing, are running, is raining, am writing, are eating, is singing, is riding, is dancing, are watching, is swimming, am doing, are building, is ringing, is wearing, is laughing, is drinking, are jumping, am helping, is flying, are learning.</p>
+        <p><strong>Game 3 (Fix mistake):</strong> Corrected sentences: She is reading a book now. They are playing. I am sleeping. He is running now. We are eating. Look! The dog is sleeping. She is dancing. My brother is playing. The children are laughing. I am writing. He is swimming. They are running. She is cooking. Listen! Mum is singing. We are watching TV. The cat is sleeping. You are jumping. He is riding a bike. I am drawing. They are playing. She is eating. Look! It is snowing. The boy is running. We are swimming. I am writing.</p>
+        <p><strong>Homework tasks:</strong> All answers are available in the interactive games. Encourage your child to try again!</p>
+        <h3>✅ Checklist:</h3>
+        <ul><li>✔ Knows 5 Simple and 5 Continuous markers</li><li>✔ Uses am/is/are + ing</li><li>✔ Doesn't forget -ing ending</li><li>✔ Distinguishes habit vs now action</li></ul>
+      `;
+    }
+  }
+  let parentLang = 'en';
+  document.getElementById("toggleLangBtn").onclick = () => { parentLang = parentLang === 'en' ? 'ru' : 'en'; renderParent(parentLang); };
+  renderParent('en');
+
+  // Interactive highlights
+  document.querySelectorAll(".example-sentence, .signal-word").forEach(el => el.addEventListener("click", function() { this.classList.add("highlight"); setTimeout(()=>this.classList.remove("highlight"),500); }));
+</script>
+</body>
+</html>
